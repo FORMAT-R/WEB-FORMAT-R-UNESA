@@ -206,43 +206,63 @@ class EventController extends Controller
             $existingDocIds = $event->documentations->pluck('id')->toArray();
             $updatedDocIds = [];
 
-            $docList = $request->input('documentations', []);
+            $rawDocs = is_array($request->input('documentations')) ? $request->input('documentations') : [];
+            $rawDocFiles = is_array($request->file('documentations')) ? $request->file('documentations') : [];
+            $allDocIndices = array_unique(array_merge(array_keys($rawDocs), array_keys($rawDocFiles)));
+            sort($allDocIndices);
 
-            foreach ($docList as $idx => $d) {
-                if ($idx >= 15) break; // Limit to 15 photos
+            $savedCount = 0;
+            foreach ($allDocIndices as $idx) {
+                if ($savedCount >= 15) break; // Limit to 15 photos
 
-                $data = [
-                    'title' => $d['title'] ?? null,
-                ];
+                $d = $rawDocs[$idx] ?? [];
+                $docId = !empty($d['id']) && !str_starts_with((string)$d['id'], '17') ? $d['id'] : null;
+                $hasNewPhoto = $request->hasFile("documentations.{$idx}.photo");
 
-                $hasPhoto = isset($d['photo']) && $request->hasFile("documentations.{$idx}.photo");
-                
-                // If new and no photo, skip
-                if (!isset($d['id']) && !$hasPhoto) continue;
-
-                if ($hasPhoto) {
-                    $data['photo'] = $this->uploadImageWebp($d['photo'], 'events/documentations');
-                }
-
-                if (isset($d['id']) && $d['id']) {
-                    $doc = EventDocumentation::find($d['id']);
+                // Case 1: Existing documentation
+                if ($docId) {
+                    $doc = EventDocumentation::where('event_id', $event->id)->find($docId);
                     if ($doc) {
+                        $data = [
+                            'title' => $d['title'] ?? $doc->title,
+                        ];
+
+                        if ($hasNewPhoto) {
+                            if ($doc->photo) {
+                                Storage::disk('public')->delete($doc->photo);
+                            }
+                            $data['photo'] = $this->uploadImageWebp($request->file("documentations.{$idx}.photo"), 'events/documentations');
+                        }
+
                         $doc->update($data);
                         $updatedDocIds[] = $doc->id;
+                        $savedCount++;
                     }
-                } else {
-                    $newDoc = $event->documentations()->create($data);
+                } 
+                // Case 2: New documentation with uploaded photo
+                elseif ($hasNewPhoto) {
+                    $photoPath = $this->uploadImageWebp($request->file("documentations.{$idx}.photo"), 'events/documentations');
+                    $newDoc = $event->documentations()->create([
+                        'title' => $d['title'] ?? null,
+                        'photo' => $photoPath,
+                    ]);
                     $updatedDocIds[] = $newDoc->id;
+                    $savedCount++;
                 }
+                // Case 3: New card without photo is safely skipped
             }
 
-            // Delete removed documentations
-            $toDeleteDocs = array_diff($existingDocIds, $updatedDocIds);
-            foreach ($toDeleteDocs as $id) {
-                $d = EventDocumentation::find($id);
-                if ($d) {
-                    if ($d->photo) Storage::disk('public')->delete($d->photo);
-                    $d->delete();
+            // Delete removed documentations (only if the documentation form was submitted)
+            if ($request->has('documentations_submitted')) {
+                $toDeleteDocs = array_diff($existingDocIds, $updatedDocIds);
+                foreach ($toDeleteDocs as $id) {
+                    $d = EventDocumentation::find($id);
+                    if ($d) {
+                        if ($d->photo) {
+                            Storage::disk('public')->delete($d->photo);
+                        }
+                        $d->delete();
+                    }
                 }
             }
         }
@@ -308,6 +328,11 @@ class EventController extends Controller
         }
         if ($event->lpj_file) {
             Storage::disk('public')->delete($event->lpj_file);
+        }
+        foreach ($event->documentations as $doc) {
+            if ($doc->photo) {
+                Storage::disk('public')->delete($doc->photo);
+            }
         }
         
         $event->delete();

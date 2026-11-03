@@ -316,9 +316,9 @@
                     </button>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <template x-for="(d, idx) in documentations" :key="idx">
+                    <template x-for="(d, idx) in documentations" :key="d.id || idx">
                         <div class="flex flex-col bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700 relative">
-                            <input type="hidden" :name="`documentations[${idx}][id]`" :value="d.id">
+                            <input type="hidden" :name="`documentations[${idx}][id]`" :value="d.id || ''">
                             
                             <button type="button" @click="removeDoc(idx)" class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 hover:bg-red-200 dark:bg-red-900/50 dark:text-red-400 rounded-lg transition-colors z-10" title="Hapus Foto">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
@@ -331,8 +331,8 @@
                             </template>
                             
                             <div class="mt-auto">
-                                <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Ganti/Pilih Foto</label>
-                                <input type="file" :name="`documentations[${idx}][photo]`" accept="image/*" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700">
+                                <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1" x-text="d.photo ? 'Ganti Foto (Opsional)' : 'Pilih Foto'"></label>
+                                <input type="file" :name="`documentations[${idx}][photo]`" accept="image/*" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700" :disabled="status === 'upcoming'">
                             </div>
                         </div>
                     </template>
@@ -390,7 +390,7 @@
                 };
             }),
             speakers: {!! json_encode(old('speakers', $event->speakers->count() ? $event->speakers()->orderBy('sort_order')->get()->toArray() : [['name' => '', 'role' => '', 'topic' => '', 'photo' => null, 'sort_order' => 0]])) !!}.map((s, i) => ({...s, id: s.id || Date.now() + i + 1000})),
-            documentations: {!! json_encode(old('documentations', $event->documentations->count() ? $event->documentations->toArray() : [['title' => '', 'photo' => null]])) !!},
+            documentations: {!! json_encode(old('documentations', $event->documentations->count() ? $event->documentations->toArray() : [])) !!},
             addCommittee() { 
                 this.committees.push({
                     id: Date.now(), 
@@ -452,7 +452,7 @@
                     this.speakers.splice(idx, 1); 
                 });
             },
-            addDoc() { if(this.documentations.length < 15) this.documentations.push({title: '', photo: null}); },
+            addDoc() { if(this.documentations.length < 15) this.documentations.push({id: null, title: '', photo: null}); },
             removeDoc(idx) { 
                 window.confirmDelete('Apakah Anda yakin ingin menghapus foto dokumentasi ini?', () => {
                     this.documentations.splice(idx, 1); 

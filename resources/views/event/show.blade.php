@@ -620,7 +620,7 @@
 </section>
 @endif
 
-@if($event->status == 'completed' && $event->documentations->count() > 0)
+@if(in_array($event->status, ['ongoing', 'completed']) && $event->documentations->count() > 0)
 <section class="section" style="padding-top:0;">
     <div class="wrap">
         <div class="gallery-head">

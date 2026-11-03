@@ -368,7 +368,7 @@
                         </button>
                     </div>
                     <div class="space-y-4">
-                        <template x-for="(d, idx) in documentations" :key="idx">
+                        <template x-for="(d, idx) in documentations" :key="d.id || idx">
                             <div
                                 class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
                                 <div class="md:col-span-1">
@@ -497,7 +497,7 @@
                             this.speakers.splice(idx, 1); 
                         });
                     },
-                    addDoc() { if (this.documentations.length < 15) this.documentations.push({ title: '', photo: null }); },
+                    addDoc() { if (this.documentations.length < 15) this.documentations.push({ id: Date.now() + Math.random(), title: '', photo: null }); },
                     removeDoc(idx) { 
                         window.confirmDelete('Apakah Anda yakin ingin menghapus foto dokumentasi ini?', () => {
                             this.documentations.splice(idx, 1); 
