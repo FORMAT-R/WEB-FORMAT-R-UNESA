@@ -100,7 +100,7 @@ class HomeController extends Controller
         ];
 
         // Penghargaan
-        $bestOfficers = BestOfficer::orderBy('year', 'desc')->orderBy('month', 'desc')->get();
+        $bestOfficers = BestOfficer::latestPeriod()->get();
         $latestBestOfficers = collect();
         $historyBestOfficers = collect();
 
@@ -115,7 +115,10 @@ class HomeController extends Controller
             });
 
             // Akan hilang dari homepage setelah 30 hari sejak diupdate
-            if ($first->updated_at && $first->updated_at->diffInDays(Carbon::now()) <= 30) {
+            $lastUpdated = $latestGroup->max('updated_at');
+            $now = Carbon::now('Asia/Jakarta');
+
+            if ($lastUpdated && Carbon::parse($lastUpdated)->diffInDays($now) <= 30) {
                 $latestBestOfficers = $latestGroup->take(3);
                 $historyBestOfficers = $historyGroup->take(3);
             } else {

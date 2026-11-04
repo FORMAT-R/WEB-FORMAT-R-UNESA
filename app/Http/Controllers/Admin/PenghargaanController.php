@@ -17,7 +17,7 @@ class PenghargaanController extends Controller
      */
     public function index()
     {
-        $awards = BestOfficer::with('member')->orderBy('year', 'desc')->orderBy('month', 'desc')->get();
+        $awards = BestOfficer::with('member')->latestPeriod()->get();
         return view('admin.awards.index', compact('awards'));
     }
 
