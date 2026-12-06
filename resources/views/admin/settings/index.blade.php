@@ -48,6 +48,11 @@
                 class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors">
                 Sistem
             </button>
+            <button @click="activeTab = 'panduan'"
+                :class="activeTab === 'panduan' ? 'border-blue-500 text-blue-600 dark:text-blue-500' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-600'"
+                class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors">
+                Panduan Update Web
+            </button>
             @endcan
         </nav>
     </div>
@@ -151,11 +156,18 @@
         </section>
         @endcan
 
-        <div class="flex items-center justify-end">
+        <div class="flex items-center justify-end" x-show="activeTab !== 'panduan'">
             <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-xl hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition-all">
                 Simpan Pengaturan
             </button>
         </div>
     </form>
+
+    @can('is-superadmin')
+    <!-- Tab: Panduan Update Web (di luar form, tidak ikut disimpan) -->
+    <section x-show="activeTab === 'panduan'" x-cloak>
+        @include('admin.settings._panduan-update')
+    </section>
+    @endcan
 </div>
 @endsection

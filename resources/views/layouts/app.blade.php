@@ -70,6 +70,7 @@
             <li data-sec="departemen"><a href="{{ route('departemen.index') }}" class="top-link">Departemen</a></li>
             <li data-sec="berita"><a href="{{ route('home') }}#berita" class="top-link">Berita</a></li>
             <li data-sec="event"><a href="{{ route('event.index') }}" class="top-link">Event</a></li>
+            <li data-sec="soskam"><a href="{{ route('soskam') }}" class="top-link">Soskam</a></li>
             <li data-sec="apresiasi"><a href="{{ route('home') }}#apresiasi" class="top-link">Apresiasi</a></li>
             <li data-sec="arsip"><a href="{{ route('arsip') }}" class="top-link">Arsip</a></li>
             <li data-sec="faq"><a href="{{ route('home') }}#faq" class="top-link">FAQ</a></li>
@@ -112,6 +113,7 @@
         <a href="{{ route('departemen.index') }}">Departemen</a>
         <a href="{{ route('home') }}#berita">Berita</a>
         <a href="{{ route('event.index') }}">Event</a>
+        <a href="{{ route('soskam') }}">Soskam</a>
         <a href="{{ route('home') }}#apresiasi">Apresiasi</a>
 <a href="{{ route('arsip') }}">Arsip</a>
         <a href="{{ route('home') }}#faq">FAQ</a>
@@ -152,6 +154,7 @@
                 <p class="foot-title">Lainnya</p>
                 <ul>
                     <li><a href="{{ route('event.index') }}">Event</a></li>
+                    <li><a href="{{ route('soskam') }}">Soskam</a></li>
                     <li><a href="{{ route('home') }}#apresiasi">Apresiasi</a></li>
                     <li><a href="{{ route('arsip') }}">Arsip</a></li>
                     <li><a href="{{ route('home') }}#faq">FAQ</a></li>

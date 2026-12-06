@@ -29,6 +29,9 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 |--------------------------------------------------------------------------
 */
 
+// Panduan Soskam (halaman mandiri)
+Route::get('/soskam', [App\Http\Controllers\SoskamController::class, 'index'])->name('soskam');
+
 // Beranda
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/kontak', [HomeController::class, 'kirimPesan'])->name('kontak.kirim');
@@ -118,6 +121,12 @@ Route::get('/debug-member', function() {
             'ultah' => 'ultah'
         ]);
         
+        // Materi Soskam
+        Route::view('soskam-materi/panduan', 'admin.soskam.panduan')->name('soskam-materi.panduan');
+        Route::resource('soskam-materi', App\Http\Controllers\Admin\SoskamMaterialController::class)
+            ->parameters(['soskam-materi' => 'material'])
+            ->except(['show']);
+
         // Pembina
         Route::resource('pembinas', App\Http\Controllers\Admin\PembinaController::class)->except(['show']);
         Route::patch('pembinas/{id}/toggle', [App\Http\Controllers\Admin\PembinaController::class, 'toggleActive'])->name('pembinas.toggle');
