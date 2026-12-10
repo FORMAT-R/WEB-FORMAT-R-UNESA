@@ -142,6 +142,7 @@
               <span class="sk-tag gold">Fakultas Baru</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Kedokteran</div>
+            <div class="sk-fac-prodi"><b>5 prodi S1</b><ul><li>Kedokteran</li><li>Fisioterapi</li><li>Kebidanan</li><li>Keperawatan</li><li>Kedokteran Gigi</li></ul></div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 2 Lidah Wetan</span></div>
         </article>
@@ -153,6 +154,7 @@
               <span class="sk-tag gold">Fakultas Baru</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Hukum</div>
+            <div class="sk-fac-prodi"><b>1 prodi S1</b><ul><li>Ilmu Hukum</li></ul></div>
             <div class="sk-fac-extra"><b>Kampus 5 Magetan:</b> Ilmu Hukum</div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 1 Ketintang</span></div>
@@ -165,6 +167,7 @@
               <span class="sk-tag gold">Fakultas Baru</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Psikologi</div>
+            <div class="sk-fac-prodi"><b>1 prodi S1</b><ul><li>Psikologi</li></ul></div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 2 Lidah Wetan</span></div>
         </article>
@@ -176,7 +179,8 @@
               <span class="sk-tag gold">Fakultas Baru</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Ketahanan Pangan</div>
-            <div class="sk-fac-extra"><b>5 prodi:</b> Agribisnis Digital, Akuakultur, Bioteknologi, Biosains Hewan, Teknologi Pangan &amp; Hasil Pertanian</div>
+            <div class="sk-fac-prodi"><b>5 prodi S1</b><ul><li>Akuakultur</li><li>Biosains Hewan</li><li>Agribisnis Digital</li><li>Teknologi Pangan dan Hasil Pertanian</li><li>Bioteknologi</li></ul></div>
+            
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 3 Mustopo</span></div>
         </article>
@@ -188,6 +192,7 @@
               <span class="sk-tag">Fakultas</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Teknik</div>
+            <div class="sk-fac-prodi"><b>17 prodi S1</b><ul><li>Pendidikan Teknik Elektro</li><li>Pendidikan Teknik Mesin</li><li>Pendidikan Teknik Bangunan</li><li>Teknik Sipil</li><li>Pendidikan Teknologi Informasi</li><li>Teknik Elektro</li><li>Teknik Mesin</li><li>Sistem Informasi</li><li>Teknik Informatika</li><li>Pendidikan Tata Rias</li><li>Pendidikan Tata Boga</li><li>Pendidikan Tata Busana</li><li>Perencanaan Wilayah dan Kota</li><li>Pariwisata</li><li>Pendidikan Vokasional Teknologi Otomotif</li><li>Pertambangan</li><li>Metalurgi</li></ul></div>
             <div class="sk-fac-extra"><b>Kampus 5 Magetan:</b> Pendidikan Tata Rias</div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 1 Ketintang</span></div>
@@ -200,6 +205,7 @@
               <span class="sk-tag">Fakultas</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Matematika & IPA</div>
+            <div class="sk-fac-prodi"><b>13 prodi S1</b><ul><li>Pendidikan Matematika</li><li>Pendidikan Fisika</li><li>Pendidikan Kimia</li><li>Pendidikan Biologi</li><li>Matematika</li><li>Fisika</li><li>Kimia</li><li>Biologi</li><li>Pendidikan IPA</li><li>Sains Data</li><li>Sains Aktuaria</li><li>Kecerdasan Artifisial</li><li>Geofisika</li></ul></div>
             <div class="sk-fac-extra"><b>Kampus 5 Magetan:</b> Pendidikan Matematika</div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 1 Ketintang</span></div>
@@ -212,6 +218,7 @@
               <span class="sk-tag">Fakultas</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Ekonomi & Bisnis</div>
+            <div class="sk-fac-prodi"><b>9 prodi S1</b><ul><li>Pendidikan Ekonomi</li><li>Manajemen</li><li>Akuntansi</li><li>Pendidikan Akuntansi</li><li>Pendidikan Bisnis</li><li>Pendidikan Administrasi Perkantoran</li><li>Ekonomi Islam</li><li>Ekonomi</li><li>Bisnis Digital</li></ul></div>
             <div class="sk-fac-extra"><b>Kampus 5 Magetan:</b> Manajemen, Akuntansi</div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 1 Ketintang</span></div>
@@ -224,6 +231,7 @@
               <span class="sk-tag">Fakultas</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Ilmu Sosial & Politik</div>
+            <div class="sk-fac-prodi"><b>10 prodi S1</b><ul><li>Pendidikan Pancasila dan Kewarganegaraan</li><li>Pendidikan Geografi</li><li>Pendidikan Sejarah</li><li>Sosiologi</li><li>Ilmu Administrasi Negara</li><li>Ilmu Komunikasi</li><li>Pendidikan IPS</li><li>Ilmu Politik</li><li>Hubungan Internasional</li><li>Sains Informasi Geografi</li></ul></div>
             <div class="sk-fac-extra"><b>Kampus 5 Magetan:</b> Ilmu Komunikasi, Ilmu Administrasi Negara</div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 1 Ketintang</span></div>
@@ -236,6 +244,7 @@
               <span class="sk-tag">Fakultas</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Ilmu Pendidikan</div>
+            <div class="sk-fac-prodi"><b>7 prodi S1</b><ul><li>Bimbingan dan Konseling</li><li>Teknologi Pendidikan</li><li>Pendidikan Luar Sekolah</li><li>Pendidikan Luar Biasa</li><li>Pendidikan Guru Sekolah Dasar</li><li>PG Pendidikan Anak Usia Dini</li><li>Manajemen Pendidikan</li></ul></div>
             <div class="sk-fac-extra"><b>Kampus 5 Magetan:</b> PGSD, PG-PAUD, Teknologi Pendidikan, Bimbingan Konseling</div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 2 Lidah Wetan</span></div>
@@ -248,6 +257,7 @@
               <span class="sk-tag">Fakultas</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Bahasa & Seni</div>
+            <div class="sk-fac-prodi"><b>15 prodi S1</b><ul><li>Pendidikan Bahasa dan Sastra Indonesia</li><li>Pendidikan Bahasa Inggris</li><li>Pendidikan Bahasa Jerman</li><li>Pendidikan Bahasa Jepang</li><li>Pendidikan Bahasa dan Sastra Jawa</li><li>Pendidikan Seni Rupa</li><li>Pendidikan Seni Drama, Tari, dan Musik</li><li>Sastra Indonesia</li><li>Sastra Inggris</li><li>Sastra Jerman</li><li>Pendidikan Bahasa Mandarin</li><li>Musik</li><li>Desain Komunikasi Visual</li><li>Seni Rupa Murni</li><li>Film dan Animasi</li></ul></div>
             <div class="sk-fac-extra"><b>Kampus 5 Magetan:</b> Sastra Inggris, Pendidikan Bahasa &amp; Sastra Indonesia</div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 2 Lidah Wetan</span></div>
@@ -260,6 +270,7 @@
               <span class="sk-tag">Fakultas</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Ilmu Keolahragaan & Kesehatan</div>
+            <div class="sk-fac-prodi"><b>6 prodi S1</b><ul><li>Ilmu Keolahragaan</li><li>Gizi</li><li>Pendidikan Jasmani, Kesehatan, dan Rekreasi</li><li>Pendidikan Kepelatihan Olahraga</li><li>Manajemen Olahraga</li><li>Masase</li></ul></div>
             <div class="sk-fac-extra"><b>Kampus 5 Magetan:</b> PJKR, Pendidikan Kepelatihan Olahraga</div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 2 Lidah Wetan</span></div>
@@ -272,6 +283,7 @@
               <span class="sk-tag">Fakultas</span>
             </div>
             <div class="sk-fac-name" style="margin-top:8px;">Fakultas Vokasi (Sarjana Terapan D4)</div>
+            <div class="sk-fac-prodi"><b>15 prodi D4</b><ul><li>Manajemen Informatika</li><li>Teknik Mesin</li><li>Teknik Sipil</li><li>Transportasi</li><li>Kepelatihan Olahraga</li><li>Teknik Listrik</li><li>Desain Grafis</li><li>Administrasi Negara</li><li>Tata Boga</li><li>Tata Busana</li><li>Teknologi Rekayasa Otomotif</li><li>Produksi Media</li><li>Analisis Performa Olahraga</li><li>Arsitektur Bangunan Gedung</li><li>Rekayasa Multimedia Edukasi Digital</li></ul></div>
           </div>
           <div class="sk-fac-loc"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.87 17.33 C10.35 17.79 9.64 17.79 9.12 17.33 C6.51 14.97 3.59 11.64 3.59 8.20 A6.41 6.41 0 0 1 16.41 8.20 C16.41 11.64 13.48 14.97 10.87 17.33 Z"/><circle cx="10" cy="8.20" r="2.30"/></svg> <span>Kampus 1 Ketintang</span></div>
         </article>

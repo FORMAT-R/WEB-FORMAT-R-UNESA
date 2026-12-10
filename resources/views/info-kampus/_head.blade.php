@@ -1173,5 +1173,11 @@
   .soskam-page .sk-fac-extra { font-size: 11.5px; line-height: 1.45; color: var(--sk-navy-soft); margin-top: 6px; }
   .soskam-page .sk-fac-extra b { color: var(--sk-blue-dark); }
   .soskam-page .sk-fac-empty { margin: 0 0 18px; padding: 14px 18px; border: 1px dashed var(--sk-sky-line); border-radius: 14px; color: var(--sk-navy-soft); font-size: 14px; }
+  .soskam-page .sk-fac-prodi { font-size: 12px; line-height: 1.45; color: var(--sk-navy-soft); margin-top: 8px; }
+  .soskam-page .sk-fac-prodi b { color: var(--sk-blue-dark); }
+  .soskam-page .sk-fac-prodi ul { margin: 4px 0 0; padding-left: 15px; list-style: disc; }
+  .soskam-page .sk-fac-prodi li { margin: 1px 0; }
+  /* Filter Magetan: cukup tampilkan prodi yang dibuka di Kampus 5 */
+  .soskam-page #skFacGrid[data-aktif="magetan"] .sk-fac-prodi { display: none; }
 </style>
 @include('info-kampus._gold')

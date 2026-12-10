@@ -78,6 +78,8 @@
           card.classList.toggle('is-hidden', !match);
           if (match) shown++;
         });
+        var facGrid = document.getElementById('skFacGrid');
+        if (facGrid) facGrid.setAttribute('data-aktif', f);
         var emptyMsg = document.getElementById('skFacEmpty');
         if (emptyMsg) emptyMsg.hidden = shown > 0;
         campusCards.forEach(function (card) {
