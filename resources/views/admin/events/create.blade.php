@@ -205,8 +205,8 @@
                                     </div>
 
                                     <!-- Dropdown List Hasil Pencarian -->
-                                    <div x-show="c.openSearch"
-                                        x-transition
+                                    <template x-if="c.openSearch">
+                                    <div
                                         class="absolute z-30 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg py-1 text-sm">
                                         <div @click="selectMember(c, null)"
                                             class="px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
@@ -217,7 +217,7 @@
                                                 class="px-3 py-2 hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer flex items-center gap-2">
                                                 <div class="w-6 h-6 rounded-full overflow-hidden bg-gray-200 flex-shrink-0 flex items-center justify-center text-xs">
                                                     <template x-if="m.photo_url">
-                                                        <img :src="m.photo_url" class="w-full h-full object-cover">
+                                                        <img :src="m.photo_url" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                                     </template>
                                                     <template x-if="!m.photo_url">
                                                         <span x-text="m.name.charAt(0)"></span>
@@ -233,6 +233,7 @@
                                             Tidak ada fungsionaris ditemukan
                                         </div>
                                     </div>
+                                    </template>
                                 </div>
 
                                 <!-- Nama Panitia -->
@@ -259,7 +260,7 @@
                                     <div class="flex items-center gap-2">
                                         <div class="w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center flex-shrink-0 border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-400">
                                             <template x-if="c.preview_photo">
-                                                <img :src="c.preview_photo" class="w-full h-full object-cover object-top">
+                                                <img :src="c.preview_photo" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
                                             </template>
                                             <template x-if="!c.preview_photo">
                                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

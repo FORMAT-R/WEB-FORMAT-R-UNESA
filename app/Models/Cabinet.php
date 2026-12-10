@@ -15,4 +15,11 @@ class Cabinet extends Model
     {
         return $this->hasMany(Member::class);
     }
+
+    protected static function booted(): void
+    {
+        // Pengaturan/kabinet berubah: hapus cache agar website langsung memakai data baru.
+        static::saved(fn () => forget_site_cache());
+        static::deleted(fn () => forget_site_cache());
+    }
 }
