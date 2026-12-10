@@ -221,9 +221,32 @@ sed -n '&lt;nomor_baris_yang_muncul&gt;,+5p' storage/logs/laravel.log</pre>
         <p class="{{ $p }}">Jika website bermasalah berat dan perlu ditutup sementara, aktifkan <strong>Maintenance Mode</strong> di tab <em>Sistem</em> pengaturan ini.</p>
     </div>
 
-    {{-- 7. Aturan --}}
+    {{-- 7. Perawatan foto --}}
+    <div class="{{ $card }}" x-data="{ copied: null, copy(id, t) { navigator.clipboard.writeText(t); this.copied = id; setTimeout(() => this.copied = null, 1500); } }">
+        <h3 class="{{ $h2 }}">7. Perawatan foto: perkecil foto yang terlalu besar</h3>
+        <p class="{{ $p }}">Foto berukuran asli kamera (misalnya 3456×5184 piksel) membuat halaman berat, contohnya <strong>Susunan Panitia</strong> di edit event jadi patah-patah saat di-scroll, dan halaman publik seperti Struktur lebih lambat. Unggahan baru sudah otomatis diperkecil ke 1200 piksel, tapi foto lama atau foto yang lolos tetap besar. Perintah ini mengecilkannya ke maksimal 1200 piksel dengan <strong>nama file tetap sama</strong>, jadi database tidak perlu diubah.</p>
+        <p class="{{ $p }}"><strong>Langkah 1, cek dulu (aman, tidak mengubah apa pun):</strong> menampilkan daftar foto yang lebih besar dari 1200 piksel.</p>
+        <div class="relative">
+            <pre class="{{ $pre }}" id="cmd7a">php artisan foto:perkecil</pre>
+            <button type="button" class="{{ $copyBtn }}" @click="copy('7a', document.getElementById('cmd7a').innerText)" x-text="copied === '7a' ? 'Tersalin' : 'Salin'"></button>
+        </div>
+        <p class="{{ $p }}"><strong>Langkah 2, perkecil:</strong> jalankan hanya jika daftar di langkah 1 wajar.</p>
+        <div class="relative">
+            <pre class="{{ $pre }}" id="cmd7b">php artisan foto:perkecil --terapkan</pre>
+            <button type="button" class="{{ $copyBtn }}" @click="copy('7b', document.getElementById('cmd7b').innerText)" x-text="copied === '7b' ? 'Tersalin' : 'Salin'"></button>
+        </div>
+        <ul class="{{ $p }} list-disc pl-5 space-y-1">
+            <li>Jalankan di Terminal cPanel dari folder aplikasi (<code class="{{ $code }}">cd /home/formatrunesa/formatr_core/web_format_r_unesa</code>).</li>
+            <li><strong>Foto asli otomatis dicadangkan</strong> ke <code class="{{ $code }}">storage/app/foto-asli-&lt;tanggal&gt;</code> (tidak bisa diakses publik). Setelah halaman dicek dan foto terlihat baik, folder cadangan itu boleh dihapus agar tidak memenuhi disk.</li>
+            <li>Latar transparan (foto sorotan yang latarnya sudah dihapus) tetap terjaga.</li>
+            <li>Kapan dijalankan: <strong>awal kepengurusan baru</strong> setelah semua foto fungsionaris diunggah, atau kapan pun halaman admin/publik terasa berat saat di-scroll. Aman dijalankan berulang: foto yang sudah kecil dilewati.</li>
+            <li>Pilihan lain: <code class="{{ $code }}">--folder=members</code> untuk satu folder saja, <code class="{{ $code }}">--max=1600</code> untuk batas ukuran lain.</li>
+        </ul>
+    </div>
+
+    {{-- 8. Aturan --}}
     <div class="{{ $card }}">
-        <h3 class="{{ $h2 }}">7. Aturan penting supaya tidak rusak lagi</h3>
+        <h3 class="{{ $h2 }}">8. Aturan penting supaya tidak rusak lagi</h3>
         <ol class="{{ $p }} list-decimal pl-5 space-y-2">
             <li><strong>Jangan edit file langsung di server</strong> kecuali darurat. Jika terpaksa, langsung <code class="{{ $code }}">git add</code>, <code class="{{ $code }}">git commit</code>, dan <code class="{{ $code }}">git push</code> dari server saat itu juga, supaya komputer lokal dan server tidak berbeda lama.</li>
             <li><strong>Selalu <code class="{{ $code }}">git pull</code> di komputer sebelum mulai kerja baru</strong>, supaya tidak ketinggalan perubahan dari tempat lain.</li>
@@ -234,9 +257,9 @@ sed -n '&lt;nomor_baris_yang_muncul&gt;,+5p' storage/logs/laravel.log</pre>
         </ol>
     </div>
 
-    {{-- 8. Checklist --}}
+    {{-- 9. Checklist --}}
     <div class="{{ $card }}">
-        <h3 class="{{ $h2 }}">8. Checklist ringkas setiap update kode</h3>
+        <h3 class="{{ $h2 }}">9. Checklist ringkas setiap update kode</h3>
         <ol class="{{ $p }} list-decimal pl-5 space-y-1.5">
             <li><code class="{{ $code }}">git pull origin main</code> di komputer.</li>
             <li>Ubah kode dan uji di localhost.</li>
@@ -245,6 +268,7 @@ sed -n '&lt;nomor_baris_yang_muncul&gt;,+5p' storage/logs/laravel.log</pre>
             <li>Terminal cPanel: <code class="{{ $code }}">cd /home/formatrunesa/formatr_core/web_format_r_unesa</code> lalu <code class="{{ $code }}">./deploy.sh</code>.</li>
             <li>Ada migration baru? <code class="{{ $code }}">php artisan migrate:status</code> lalu <code class="{{ $code }}">php artisan migrate --force</code>.</li>
             <li>Buka website, cek halaman yang diubah dan login admin. Jika error, lihat bagian 6.</li>
+            <li>Banyak foto baru diunggah (mis. awal kepengurusan)? Jalankan <code class="{{ $code }}">php artisan foto:perkecil</code>, lalu <code class="{{ $code }}">--terapkan</code> (bagian 7).</li>
         </ol>
         <p class="{{ $p }}">Panduan khusus mengubah isi halaman Soskam ada di menu <a href="{{ route('admin.soskam-materi.panduan') }}" class="text-blue-600 dark:text-blue-400 underline">Materi Soskam, tombol Panduan</a>.</p>
     </div>
