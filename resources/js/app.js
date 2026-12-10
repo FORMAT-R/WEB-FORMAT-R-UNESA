@@ -176,43 +176,8 @@ import './scroll-animations.js';
         animateCounters();
     }
 
-    /* ========== Contact Form Validation ========== */
-    const form      = document.getElementById('kontakForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const formNote  = document.getElementById('formNote');
-
-    if (form) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const nama         = document.getElementById('inputNama');
-            const email        = document.getElementById('inputEmail');
-            const pesan        = document.getElementById('inputPesan');
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            let valid          = true;
-
-            function toggleError(fieldId, hasError) {
-                const field = document.getElementById(fieldId);
-                if (!field) return;
-                field.classList.toggle('error', hasError);
-                if (hasError) valid = false;
-            }
-
-            toggleError('fieldNama',  nama.value.trim().length === 0);
-            toggleError('fieldEmail', !emailPattern.test(email.value.trim()));
-            toggleError('fieldPesan', pesan.value.trim().length === 0);
-
-            if (!valid) {
-                if (formNote) { formNote.textContent = 'Mohon lengkapi data dengan benar.'; formNote.style.color = '#ff9a9a'; }
-                return;
-            }
-
-            if (submitBtn) { submitBtn.textContent = 'Terkirim ✓'; submitBtn.classList.add('sent'); }
-            if (formNote)  { formNote.textContent = 'Terima kasih! Pesanmu sudah kami terima.'; formNote.style.color = '#AFC0DA'; }
-            form.reset();
-            setTimeout(function () {
-                if (submitBtn) { submitBtn.textContent = 'Kirim Pesan'; submitBtn.classList.remove('sent'); }
-            }, 2600);
-        });
-    }
+    /* Form "Hubungi Kami" ditangani di resources/views/home/index.blade.php
+       (kirim AJAX ke /kontak). Jangan pasang handler kedua di sini: dulu handler ini
+       selalu menampilkan "Terkirim" walau email gagal. */
 
 })();
