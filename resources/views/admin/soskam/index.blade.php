@@ -7,7 +7,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Materi Soskam</h1>
-            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Kelola file dan tautan materi di halaman <a href="{{ route('soskam') }}" target="_blank" class="text-blue-600 dark:text-blue-400 underline">/soskam</a>. Judul yang sama dianggap satu seri; tahun tertinggi otomatis jadi "Terbaru".</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Kelola file dan tautan materi di halaman <a href="{{ route('info-kampus.index') }}" target="_blank" class="text-blue-600 dark:text-blue-400 underline">Info Kampus</a> dan <a href="{{ route('soskam') }}" target="_blank" class="text-blue-600 dark:text-blue-400 underline">Soskam</a>. Judul yang sama dianggap satu seri; tahun tertinggi otomatis jadi "Terbaru".</p>
         </div>
         <div class="flex items-center gap-2">
         <a href="{{ route('admin.soskam-materi.panduan') }}" class="inline-flex items-center justify-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm font-medium rounded-xl transition-colors gap-2">
@@ -33,6 +33,7 @@
                 <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-100 dark:border-gray-700">
                     <div>
                         <h3 class="text-base font-bold text-gray-900 dark:text-white">{{ $s->latest->title }}</h3>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">Halaman: {{ $s->latest->audience === 'soskam' ? 'Soskam' : 'Info Kampus' }}</span>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ $s->history->count() + 1 }} versi</p>
                     </div>
                     <a href="{{ route('admin.soskam-materi.create', ['title' => $s->latest->title]) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-300 rounded-lg transition-colors">

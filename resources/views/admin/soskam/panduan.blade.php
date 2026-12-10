@@ -31,7 +31,7 @@
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead>
-                    <tr><th class="{{ $th }}">Bagian halaman /soskam</th><th class="{{ $th }}">Cara update</th><th class="{{ $th }}">Kapan</th></tr>
+                    <tr><th class="{{ $th }}">Bagian halaman Info Kampus</th><th class="{{ $th }}">Cara update</th><th class="{{ $th }}">Kapan</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
                     <tr>
@@ -73,7 +73,7 @@
                 <li>Cari seri yang mau diperbarui (misal "Slide Ke-UNESA-an &amp; TOT Soskam").</li>
                 <li>Klik <strong>"+ Unggah versi baru"</strong>. Form terisi otomatis dari versi sebelumnya dan tahun naik 1.</li>
                 <li>Periksa <strong>Tahun</strong>, unggah file baru, lalu klik <strong>Simpan Materi</strong>.</li>
-                <li>Buka <a href="{{ route('soskam') }}" target="_blank" class="text-blue-600 dark:text-blue-400 underline">/soskam</a> dan cek: kartu menampilkan tahun baru, versi lama ada di "Riwayat versi".</li>
+                <li>Buka <a href="{{ route('info-kampus.index') }}" target="_blank" class="text-blue-600 dark:text-blue-400 underline">Info Kampus</a> (atau halaman Soskam, sesuai pilihan "Tampil di halaman") dan cek: kartu menampilkan tahun baru, versi lama ada di "Riwayat versi".</li>
             </ol>
         </div>
 
@@ -82,6 +82,7 @@
             <p class="{{ $p }} mb-2">Klik <strong>Tambah Materi</strong>, lalu isi:</p>
             <ul class="{{ $p }} list-disc pl-5 space-y-1">
                 <li><strong>Judul</strong> dan <strong>Tahun</strong> (wajib).</li>
+                <li><strong>Tampil di halaman</strong>: "Info Kampus" (untuk siswa dan umum) atau "Soskam" (materi delegasi).</li>
                 <li><strong>Kategori</strong>: label kecil di kartu, misal "Resmi UNESA".</li>
                 <li><strong>Deskripsi singkat</strong>.</li>
                 <li><strong>Sumber materi</strong>, pilih salah satu: <strong>unggah file</strong> (PDF/PPT/PPTX/DOC/DOCX, <strong>maksimal 10 MB</strong>) atau <strong>tautan eksternal</strong> (folder Drive, Linktree, situs resmi). Jika dua-duanya diisi, file unggahan yang dipakai.</li>
@@ -119,13 +120,19 @@
     <div class="{{ $card }} p-6 space-y-4">
         <div>
             <h2 class="{{ $h2 }}">B. Update bagian statis (edit file kode)</h2>
-            <p class="{{ $p }} mt-1">Bagian ini perlu orang yang bisa mengedit kode dan melakukan deploy. Berkas: <code class="{{ $code }}">resources/views/soskam/index.blade.php</code>. Cari dengan <strong>Ctrl+F</strong> memakai <code class="{{ $code }}">id</code> section di bawah.</p>
+            <p class="{{ $p }} mt-1">Bagian ini perlu orang yang bisa mengedit kode dan melakukan deploy. Berkas ada di folder <code class="{{ $code }}">resources/views/info-kampus/</code>. Cari dengan <strong>Ctrl+F</strong> memakai <code class="{{ $code }}">id</code> section di bawah.</p>
+            <ul class="{{ $p }} list-disc pl-5 mt-2 space-y-1">
+                <li><code class="{{ $code }}">index.blade.php</code>: tab <strong>Kampus &amp; Jalur Masuk</strong> (profil, fakultas, kampus, jalur masuk, kanal resmi).</li>
+                <li><code class="{{ $code }}">soskam.blade.php</code>: halaman <strong>Soskam</strong> di /soskam (peta misi, mindset, playbook, FAQ).</li>
+                <li><code class="{{ $code }}">prediksi.blade.php</code>: tab <strong>Prediksi</strong>. Data 119 prodi tertanam di variabel <code class="{{ $code }}">RAW</code> di dalam skrip. Rentang aman dan ambang SNBP adalah <strong>estimasi</strong>, bukan ketentuan resmi.</li>
+                <li><code class="{{ $code }}">_head.blade.php</code> (gaya), <code class="{{ $code }}">_script.blade.php</code> (filter dan tab), <code class="{{ $code }}">_tabs.blade.php</code> (tombol tab di atas halaman).</li>
+            </ul>
         </div>
 
         <details class="group border border-gray-200 dark:border-gray-700 rounded-xl" open>
             <summary class="cursor-pointer px-4 py-3 font-semibold text-sm text-gray-900 dark:text-white">B1. Ganti tahun ajaran (setiap tahun)</summary>
             <div class="px-4 pb-4 {{ $p }} space-y-2">
-                <p>Cari teks <code class="{{ $code }}">2027</code> dan ganti ke tahun baru. Lokasi utamanya: judul tab (<code class="{{ $code }}">@@section('title')</code>), breadcrumb, hero (judul besar dan label), "Strategi Soskam", "Playbook Lapangan Tuban", teks jalur SPMB, dan penutup halaman.</p>
+                <p>Cari teks <code class="{{ $code }}">2027</code> dan ganti ke tahun baru. Lokasi utamanya: judul tab (<code class="{{ $code }}">@@section('title')</code>), hero (judul besar dan label), "Strategi Soskam", "Playbook Lapangan Tuban", teks jalur SPMB, dan penutup halaman.</p>
                 <p>Setelah itu cari lagi <code class="{{ $code }}">2027</code> untuk memastikan tidak ada yang tertinggal, lalu periksa juga <code class="{{ $code }}">2026</code> dan <code class="{{ $code }}">2025</code> (acuan data lama).</p>
             </div>
         </details>
@@ -218,11 +225,11 @@ php artisan storage:link</pre>
         <ol class="{{ $p }} list-decimal pl-5 space-y-1.5">
             <li>Unggah <strong>versi baru</strong> slide Soskam (tahun baru) lewat admin, pastikan masih dicentang "Materi utama".</li>
             <li>Perbarui tautan brosur/PPT resmi UNESA di admin (ubah entri atau tambah versi baru).</li>
-            <li>Ganti semua teks tahun (<code class="{{ $code }}">2027</code> menjadi tahun baru) di <code class="{{ $code }}">index.blade.php</code>.</li>
+            <li>Ganti semua teks tahun (<code class="{{ $code }}">2027</code> menjadi tahun baru) di semua file folder <code class="{{ $code }}">info-kampus</code>, termasuk data prodi di <code class="{{ $code }}">prediksi.blade.php</code>.</li>
             <li>Perbarui jalur masuk, jadwal, dan grafik keketatan prodi dari sumber resmi.</li>
             <li>Cek daftar fakultas dan kampus (fakultas/prodi baru, perubahan lokasi).</li>
             <li>Ganti nomor WhatsApp dan kontak panitia bila berubah.</li>
-            <li>Uji di komputer sendiri: buka <code class="{{ $code }}">/soskam</code> (mode terang dan gelap, tampilan HP), tekan semua filter kampus dan tab jalur, buka tiap tombol materi.</li>
+            <li>Uji di komputer sendiri: buka kedua tab Info Kampus dan halaman Soskam (mode terang dan gelap, tampilan HP), tekan semua filter kampus dan tab jalur, buka tiap tombol materi.</li>
             <li>Deploy ke server, lalu cek ulang di alamat asli.</li>
         </ol>
     </div>

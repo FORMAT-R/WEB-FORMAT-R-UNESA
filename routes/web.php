@@ -29,8 +29,12 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 |--------------------------------------------------------------------------
 */
 
-// Panduan Soskam (halaman mandiri)
-Route::get('/soskam', [App\Http\Controllers\SoskamController::class, 'index'])->name('soskam');
+// Info Kampus (2 tab: kampus, prediksi)
+Route::get('/info-kampus', [App\Http\Controllers\InfoKampusController::class, 'index'])->name('info-kampus.index');
+Route::view('/info-kampus/prediksi', 'info-kampus.prediksi')->name('info-kampus.prediksi');
+
+// Panduan Soskam (halaman sendiri)
+Route::get('/soskam', [App\Http\Controllers\InfoKampusController::class, 'soskam'])->name('soskam');
 
 // Beranda
 Route::get('/', [HomeController::class, 'index'])->name('home');

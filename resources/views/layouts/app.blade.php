@@ -36,6 +36,14 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     {{-- Page-specific styles --}}
+    {{-- Navbar: tetap satu baris setelah menu bertambah; di layar sempit pakai menu burger --}}
+    <style>
+        @media (max-width: 1259px) { .nav-links { display: none; } .burger { display: flex; } }
+        @media (min-width: 1260px) {
+            .nav-links { gap: 0; }
+            .nav-links a.top-link { padding-left: 7px !important; padding-right: 7px !important; font-size: 13px !important; white-space: nowrap; }
+        }
+    </style>
     @stack('styles')
 </head>
 <body>
@@ -70,6 +78,7 @@
             <li data-sec="departemen"><a href="{{ route('departemen.index') }}" class="top-link">Departemen</a></li>
             <li data-sec="berita"><a href="{{ route('home') }}#berita" class="top-link">Berita</a></li>
             <li data-sec="event"><a href="{{ route('event.index') }}" class="top-link">Event</a></li>
+            <li data-sec="info-kampus"><a href="{{ route('info-kampus.index') }}" class="top-link">Info Kampus</a></li>
             <li data-sec="soskam"><a href="{{ route('soskam') }}" class="top-link">Soskam</a></li>
             <li data-sec="apresiasi"><a href="{{ route('home') }}#apresiasi" class="top-link">Apresiasi</a></li>
             <li data-sec="arsip"><a href="{{ route('arsip') }}" class="top-link">Arsip</a></li>
@@ -113,6 +122,7 @@
         <a href="{{ route('departemen.index') }}">Departemen</a>
         <a href="{{ route('home') }}#berita">Berita</a>
         <a href="{{ route('event.index') }}">Event</a>
+        <a href="{{ route('info-kampus.index') }}">Info Kampus</a>
         <a href="{{ route('soskam') }}">Soskam</a>
         <a href="{{ route('home') }}#apresiasi">Apresiasi</a>
 <a href="{{ route('arsip') }}">Arsip</a>
@@ -154,6 +164,7 @@
                 <p class="foot-title">Lainnya</p>
                 <ul>
                     <li><a href="{{ route('event.index') }}">Event</a></li>
+                    <li><a href="{{ route('info-kampus.index') }}">Info Kampus</a></li>
                     <li><a href="{{ route('soskam') }}">Soskam</a></li>
                     <li><a href="{{ route('home') }}#apresiasi">Apresiasi</a></li>
                     <li><a href="{{ route('arsip') }}">Arsip</a></li>

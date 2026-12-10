@@ -23,6 +23,7 @@ class SoskamMaterialSeeder extends Seeder
                 'year' => 2027,
                 'external_url' => 'https://drive.google.com/file/d/1FLCYL1zOYWaJJhJprTwFmYtgzgVBGEt3/view?usp=sharing',
                 'is_main' => true,
+                'audience' => 'soskam',
             ],
             [
                 'title' => 'Brosur Utama UNESA',

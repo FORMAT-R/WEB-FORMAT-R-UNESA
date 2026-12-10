@@ -108,6 +108,7 @@ class SoskamMaterialController extends Controller
         return $request->validate([
             'title' => 'required|string|max:255',
             'category' => 'nullable|string|max:80',
+            'audience' => 'required|in:kampus,soskam',
             'description' => 'nullable|string|max:1000',
             'year' => 'required|integer|min:2000|max:2100',
             'file' => 'nullable|file|mimes:pdf,ppt,pptx,doc,docx|max:' . self::MAX_FILE_KB,

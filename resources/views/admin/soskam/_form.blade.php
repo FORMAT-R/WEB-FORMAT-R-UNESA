@@ -35,6 +35,14 @@
         </div>
     </div>
 
+    <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tampil di halaman <span class="text-red-500">*</span></label>
+        <select name="audience" required class="{{ $inputCls }}">
+            <option value="kampus" @selected($val('audience', 'kampus') === 'kampus')>Info Kampus (untuk siswa dan umum)</option>
+            <option value="soskam" @selected($val('audience', 'kampus') === 'soskam')>Soskam (materi delegasi)</option>
+        </select>
+    </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Kategori (label kecil di kartu)</label>
@@ -43,7 +51,7 @@
         <div class="flex flex-col gap-3 justify-end">
             <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                 <input type="checkbox" name="is_main" value="1" @checked($val('is_main', false)) class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                Materi utama (dipakai tombol "Buka Slide" di bagian atas halaman)
+                Materi utama (dipakai tombol "Buka Slide" di halaman Soskam)
             </label>
             <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                 <input type="checkbox" name="is_published" value="1" @checked($val('is_published', true)) class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">

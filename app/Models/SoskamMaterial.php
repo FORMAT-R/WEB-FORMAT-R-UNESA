@@ -10,6 +10,7 @@ class SoskamMaterial extends Model
     protected $fillable = [
         'title',
         'category',
+        'audience',
         'description',
         'year',
         'file_path',
