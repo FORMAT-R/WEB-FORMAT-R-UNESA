@@ -456,18 +456,45 @@
   /* ===== GRIDS & CARDS ===== */
   .soskam-page .sk-grid-3 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
   }
   .soskam-page .sk-grid-4 {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
   }
   .soskam-page .sk-grid-2 {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+  }
+  .soskam-page .sk-card,
+  .soskam-page .sk-stat-card,
+  .soskam-page .sk-time-card,
+  .soskam-page .sk-fac-card,
+  .soskam-page .sk-campus-card,
+  .soskam-page .sk-chart-box,
+  .soskam-page .sk-callout,
+  .soskam-page .sk-do-card,
+  .soskam-page .sk-dont-card,
+  .soskam-page .sk-res-item,
+  .soskam-page .sk-res-card,
+  .soskam-page .sk-hist,
+  .soskam-page .sk-channel-card,
+  .soskam-page .sk-channel-meta > div:not(.sk-channel-ico) {
+    min-width: 0;
+  }
+  .soskam-page .sk-channel-meta > div:not(.sk-channel-ico) { flex: 1; }
+  .soskam-page .sk-channel-val,
+  .soskam-page .sk-res-card h4,
+  .soskam-page .sk-res-card p,
+  .soskam-page .sk-hist li a,
+  .soskam-page .sk-callout p,
+  .soskam-page .sk-list li code,
+  .soskam-page .sk-fac-name,
+  .soskam-page .sk-fac-prodi li {
+    overflow-wrap: anywhere;
   }
   .soskam-page .sk-card {
     background: var(--sk-card);
@@ -553,7 +580,7 @@
   /* Timeline */
   .soskam-page .sk-timeline {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 28px;
   }
@@ -623,7 +650,7 @@
   /* Faculty Cards */
   .soskam-page .sk-fac-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 34px;
   }
@@ -693,7 +720,7 @@
   /* Campus Cards */
   .soskam-page .sk-campus-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
   }
   .soskam-page .sk-campus-card {
@@ -935,7 +962,7 @@
   /* Resource Library Cards */
   .soskam-page .sk-res-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
   }
   .soskam-page .sk-res-card {
@@ -980,7 +1007,7 @@
   /* Official Channels Bar */
   .soskam-page .sk-channel-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-top: 28px;
   }
@@ -1102,17 +1129,20 @@
   .soskam-page .sk-toast svg { color: #4ADE9B; }
 
   /* ===== RESPONSIVE ===== */
+  @media (min-width: 641px) {
+    .soskam-page .sk-fac-toggle { display: none; }
+  }
   @media (max-width: 1024px) {
     .soskam-page .sk-grid-4,
     .soskam-page .sk-timeline,
     .soskam-page .sk-fac-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .soskam-page .sk-grid-3,
     .soskam-page .sk-campus-grid,
     .soskam-page .sk-res-grid,
     .soskam-page .sk-channel-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 900px) {
@@ -1126,9 +1156,69 @@
   }
   @media (max-width: 640px) {
     .soskam-page .sk-wrap { padding: 0 18px; }
-    .soskam-page .sk-banner { min-height: 240px; padding: 18px 18px 20px; border-radius: 20px; }
+    .soskam-page .sk-hero { padding: 22px 0 42px; }
+    .soskam-page .sk-banner { min-height: 220px; padding: 18px 16px 20px; border-radius: 20px; margin-bottom: 28px; }
+    .soskam-page .sk-banner-cap { padding-top: 20px; }
+    .soskam-page .sk-banner-cap .sk-ti { font-size: clamp(21px, 5.5vw, 34px); }
     .soskam-page .sk-banner-watermark { display: none; }
-    .soskam-page .sk-section { padding: 52px 0; }
+    .soskam-page .sk-hero-copy h1 { font-size: clamp(26px, 6.8vw, 44px); }
+    .soskam-page .sk-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .soskam-page .sk-actions .sk-btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .soskam-page .sk-subnav-wrap {
+      top: 70px;
+      z-index: 29;
+      padding: 10px 0;
+    }
+    .soskam-page .sk-section {
+      padding: 48px 0;
+      scroll-margin-top: 132px;
+    }
+    .soskam-page .sk-tabs {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin: 0 -18px 24px;
+      padding: 2px 18px 6px;
+    }
+    .soskam-page .sk-tabs::-webkit-scrollbar { display: none; }
+    .soskam-page .sk-tab-btn {
+      flex: none;
+      white-space: nowrap;
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+    .soskam-page .sk-fac-prodi.has-toggle:not(.is-open) ul { display: none; }
+    .soskam-page .sk-fac-prodi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .soskam-page .sk-fac-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--sk-sky-line);
+      background: var(--sk-card-soft);
+      color: var(--sk-blue-dark);
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: none;
+    }
+    .soskam-page .sk-fac-toggle svg { transition: transform 0.2s ease; }
+    .soskam-page .sk-fac-prodi.is-open .sk-fac-toggle svg { transform: rotate(180deg); }
     .soskam-page .sk-grid-4,
     .soskam-page .sk-grid-3,
     .soskam-page .sk-timeline,
@@ -1138,6 +1228,22 @@
     .soskam-page .sk-channel-grid {
       grid-template-columns: 1fr;
     }
+    .soskam-page .sk-card,
+    .soskam-page .sk-stat-card,
+    .soskam-page .sk-time-card,
+    .soskam-page .sk-do-card,
+    .soskam-page .sk-dont-card {
+      padding: 20px 18px;
+    }
+    .soskam-page .sk-chart-box { padding: 20px 16px; }
+    .soskam-page .sk-callout {
+      padding: 18px 16px;
+      gap: 14px;
+    }
+    .soskam-page .sk-callout .sk-btn {
+      width: 100%;
+      justify-content: center;
+    }
     .soskam-page .sk-bar-row {
       grid-template-columns: 1fr 64px;
       gap: 6px 10px;
@@ -1146,14 +1252,84 @@
       grid-column: 1 / -1;
       order: 3;
     }
+    .soskam-page .sk-info-list { padding: 18px 16px; }
     .soskam-page .sk-info-text {
       flex-direction: column;
       gap: 2px;
     }
     .soskam-page .sk-info-text .sk-lbl { min-width: 0; }
-    .soskam-page .sk-faq-a { padding: 0 18px 18px 18px; }
-    .soskam-page .sk-cta-strip { padding: 36px 22px; border-radius: 22px; }
-    .soskam-page .sk-table th, .soskam-page .sk-table td { padding: 12px 14px; font-size: 13px; }
+    .soskam-page .sk-faq-q {
+      padding: 15px 16px;
+      font-size: 15px;
+      gap: 10px;
+    }
+    .soskam-page .sk-faq-num {
+      width: 28px;
+      height: 28px;
+      font-size: 11.5px;
+      margin-right: 10px;
+    }
+    .soskam-page .sk-faq-a {
+      padding: 0 16px 16px 16px;
+      font-size: 13.8px;
+    }
+    .soskam-page .sk-cta-strip { padding: 32px 20px; border-radius: 22px; }
+    .soskam-page .sk-table-wrap {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      overflow: visible;
+    }
+    .soskam-page .sk-table,
+    .soskam-page .sk-table tbody,
+    .soskam-page .sk-table tr,
+    .soskam-page .sk-table td {
+      display: block;
+      width: 100%;
+    }
+    .soskam-page .sk-table thead { display: none; }
+    .soskam-page .sk-table tr {
+      background: var(--sk-card);
+      border: 1px solid var(--sk-line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .soskam-page .sk-table tr:last-child { margin-bottom: 0; }
+    .soskam-page .sk-table td {
+      border-top: none;
+      padding: 0;
+      font-size: 13.5px;
+    }
+    .soskam-page .sk-table td:first-child {
+      width: 100%;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--sk-line);
+    }
+    .soskam-page .sk-table td[data-label] + td[data-label] {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--sk-line);
+    }
+    .soskam-page .sk-table td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sk-blue-dark);
+      margin-bottom: 3px;
+    }
+    .soskam-page .sk-toast {
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      justify-content: center;
+    }
   }
 
 

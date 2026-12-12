@@ -181,18 +181,18 @@
           <tbody>
             <tr>
               <td>Cara Belajar</td>
-              <td>Menunggu jadwal dan diingatkan guru setiap saat</td>
-              <td>Inisiatif mandiri, atur SKS, aktif diskusi, dan manajemen waktu</td>
+              <td data-label="Pola Lama (Siswa SMA)">Menunggu jadwal dan diingatkan guru setiap saat</td>
+              <td data-label="Mindset Baru (Civitas Akademika UNESA)">Inisiatif mandiri, atur SKS, aktif diskusi, dan manajemen waktu</td>
             </tr>
             <tr>
               <td>Lingkungan Hidup</td>
-              <td>Berada di zona nyaman rumah dan lingkaran lama</td>
-              <td>Mandiri di perantauan, adaptif, dan membangun relasi positif lintas daerah</td>
+              <td data-label="Pola Lama (Siswa SMA)">Berada di zona nyaman rumah dan lingkaran lama</td>
+              <td data-label="Mindset Baru (Civitas Akademika UNESA)">Mandiri di perantauan, adaptif, dan membangun relasi positif lintas daerah</td>
             </tr>
             <tr>
               <td>Peran &amp; Kontribusi</td>
-              <td>Sekadar penonton kegiatan sekolah</td>
-              <td>Aktif berkarya, berorganisasi, dan menjaga nama baik almamater UNESA</td>
+              <td data-label="Pola Lama (Siswa SMA)">Sekadar penonton kegiatan sekolah</td>
+              <td data-label="Mindset Baru (Civitas Akademika UNESA)">Aktif berkarya, berorganisasi, dan menjaga nama baik almamater UNESA</td>
             </tr>
           </tbody>
         </table>

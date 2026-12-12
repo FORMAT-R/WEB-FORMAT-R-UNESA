@@ -90,6 +90,32 @@
     });
   }
 
+  // Toggle daftar prodi fakultas pada tampilan HP
+  root.querySelectorAll('#skFacGrid .sk-fac-prodi').forEach(function (box) {
+    var countEl = box.querySelector(':scope > b');
+    var listEl = box.querySelector(':scope > ul');
+    if (!countEl || !listEl || listEl.children.length < 2) return;
+
+    box.classList.add('has-toggle');
+    var head = document.createElement('div');
+    head.className = 'sk-fac-prodi-head';
+    box.insertBefore(head, countEl);
+    head.appendChild(countEl);
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'sk-fac-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span>Lihat prodi</span><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.32 7.66 L8.52 10.86 C9.34 11.68 10.65 11.68 11.47 10.86 L14.68 7.66"/></svg>';
+    head.appendChild(toggle);
+
+    toggle.addEventListener('click', function () {
+      var opened = box.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(opened));
+      toggle.querySelector('span').textContent = opened ? 'Tutup prodi' : 'Lihat prodi';
+    });
+  });
+
   // SPMB Tabs
   var spmbWrap = document.getElementById('skSpmbTabs');
   if (spmbWrap) {

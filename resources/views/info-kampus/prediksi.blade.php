@@ -294,7 +294,7 @@ CATATAN UNTUK ADMIN LARAVEL:
   /* ===== MAIN 3-TAB SWITCHER (SNBT, SNBP, REFERENSI & MASUKAN) ===== */
   .prediksi-page .pr-pathway-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 18px;
   }
@@ -400,7 +400,8 @@ CATATAN UNTUK ADMIN LARAVEL:
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 4px 8px;
     font-size: 12px;
     font-weight: 700;
     color: var(--pr-navy-soft);
@@ -529,22 +530,22 @@ CATATAN UNTUK ADMIN LARAVEL:
   /* Grids & Input Boxes */
   .prediksi-page .pr-grid-2 {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
   .prediksi-page .pr-grid-3 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
   }
   .prediksi-page .pr-grid-4 {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
   }
   .prediksi-page .pr-subtes-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
   }
   .prediksi-page .pr-input-box {
@@ -665,12 +666,36 @@ CATATAN UNTUK ADMIN LARAVEL:
     font-size: 12.8px;
     color: var(--pr-navy);
   }
+  .prediksi-page .pr-panel,
+  .prediksi-page .pr-input-box,
+  .prediksi-page .pr-ref-card,
+  .prediksi-page .pr-step-card,
+  .prediksi-page .pr-example-item,
+  .prediksi-page .pr-metric,
+  .prediksi-page .pr-tube-card,
+  .prediksi-page .pr-eval-card,
+  .prediksi-page .pr-rec-card,
+  .prediksi-page .pr-fb-card,
+  .prediksi-page .pr-pdf-card,
+  .prediksi-page .pr-quote-box,
+  .prediksi-page .pr-cta-strip,
+  .prediksi-page .pr-dd-wrap {
+    min-width: 0;
+  }
+  .prediksi-page .pr-eq-pill,
+  .prediksi-page .pr-ex-math,
+  .prediksi-page .pr-formula-box,
+  .prediksi-page .pr-diag-list li span,
+  .prediksi-page .pr-eval-desc,
+  .prediksi-page .pr-quote-text {
+    overflow-wrap: anywhere;
+  }
   .prediksi-page .pr-pf-strip-left {
     display: flex;
     align-items: flex-start;
     gap: 9px;
     flex: 1;
-    min-width: 240px;
+    min-width: 0;
   }
   .prediksi-page .pr-pf-strip-left svg { color: var(--pr-gold); flex: none; margin-top: 2px; }
   .prediksi-page .pr-link-btn {
@@ -729,7 +754,7 @@ CATATAN UNTUK ADMIN LARAVEL:
   }
   .prediksi-page .pr-step-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
   .prediksi-page .pr-step-card {
@@ -820,7 +845,7 @@ CATATAN UNTUK ADMIN LARAVEL:
   }
   .prediksi-page .pr-example-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
   .prediksi-page .pr-example-item {
@@ -877,7 +902,7 @@ CATATAN UNTUK ADMIN LARAVEL:
   /* Official Reference Links Grid */
   .prediksi-page .pr-ref-links-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
     margin-top: 4px;
   }
@@ -886,6 +911,8 @@ CATATAN UNTUK ADMIN LARAVEL:
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
     padding: 10px 13px;
     border-radius: 12px;
     background: var(--pr-card-soft);
@@ -904,11 +931,13 @@ CATATAN UNTUK ADMIN LARAVEL:
     flex-direction: column;
     gap: 2px;
     min-width: 0;
+    flex: 1;
   }
   .prediksi-page .pr-ref-link-title {
     font-size: 12.8px;
     font-weight: 800;
     color: var(--pr-navy);
+    line-height: 1.35;
   }
   .prediksi-page .pr-ref-link-sub {
     font-size: 11.2px;
@@ -1406,21 +1435,72 @@ CATATAN UNTUK ADMIN LARAVEL:
     .prediksi-page .pr-step-grid,
     .prediksi-page .pr-example-grid { grid-template-columns: 1fr; }
     .prediksi-page .pr-grid-4,
-    .prediksi-page .pr-subtes-grid { grid-template-columns: repeat(2, 1fr); }
+    .prediksi-page .pr-subtes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 740px) {
     .prediksi-page .pr-grid-2,
     .prediksi-page .pr-grid-3,
     .prediksi-page .pr-ref-links-grid { grid-template-columns: 1fr; }
+    .prediksi-page .pr-ref-link { align-items: flex-start; }
+    .prediksi-page .pr-ref-link svg { margin-top: 2px; }
+    .prediksi-page .pr-ref-link-sub {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      line-height: 1.4;
+    }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     .prediksi-page .pr-wrap { padding: 0 16px; }
-    .prediksi-page .pr-panel { padding: 20px 16px; border-radius: 20px; }
-    .prediksi-page .pr-banner { padding: 20px 18px 22px; border-radius: 20px; }
+    .prediksi-page .pr-hero { padding: 22px 0 24px; }
+    .prediksi-page .pr-panel { padding: 18px 15px; border-radius: 20px; }
+    .prediksi-page .pr-panel-title { font-size: 18px; }
+    .prediksi-page .pr-banner { padding: 18px 16px 20px; border-radius: 20px; }
     .prediksi-page .pr-banner-watermark { display: none; }
+    .prediksi-page .pr-pathway-btn { padding: 11px 13px; }
+    .prediksi-page .pr-chip-btn { font-size: 11.5px; padding: 6px 10px; }
+    .prediksi-page .pr-dd-trigger { padding: 10px 12px; }
+    .prediksi-page .pr-dd-input { font-size: 13.5px; }
+    .prediksi-page .pr-dd-opt { flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; }
     .prediksi-page .pr-grid-4,
     .prediksi-page .pr-subtes-grid { grid-template-columns: 1fr; }
-    .prediksi-page .pr-cta-strip { padding: 28px 20px; border-radius: 22px; }
+    .prediksi-page .pr-input-box,
+    .prediksi-page .pr-ref-card,
+    .prediksi-page .pr-fb-card,
+    .prediksi-page .pr-pdf-card { padding: 16px; }
+    .prediksi-page .pr-weight-bar {
+      flex-direction: column;
+      height: auto !important;
+      border-radius: 14px;
+    }
+    .prediksi-page .pr-weight-seg {
+      width: 100% !important;
+      white-space: normal;
+      text-align: center;
+      padding: 8px 12px;
+      line-height: 1.35;
+    }
+    .prediksi-page .pr-weight-seg + .pr-weight-seg {
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .prediksi-page .pr-table th,
+    .prediksi-page .pr-table td { padding: 8px 10px; font-size: 12px; }
+    .prediksi-page .pr-pdf-btn,
+    .prediksi-page .pr-btn-submit,
+    .prediksi-page .pr-cta-strip .pr-btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .prediksi-page .pr-btn-row { width: 100%; }
+    .prediksi-page .pr-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px;
+    }
+    .prediksi-page .pr-quote-box { padding: 14px 16px; gap: 12px; }
+    .prediksi-page .pr-quote-text { font-size: 14.5px; }
+    .prediksi-page .pr-cta-strip { padding: 26px 18px; border-radius: 22px; }
   }
 
 </style>
@@ -1965,7 +2045,7 @@ CATATAN UNTUK ADMIN LARAVEL:
 
           <!-- 4. KOTAK DOKUMEN REFERENSI LENGKAP (PDF GOOGLE DRIVE) -->
           <div class="pr-pdf-card" id="prPdfRefCard">
-            <div style="display:flex;align-items:flex-start;gap:14px;flex:1;min-width:250px;">
+            <div style="display:flex;align-items:flex-start;gap:14px;flex:1;min-width:0;">
               <div style="width:44px;height:44px;border-radius:13px;background:var(--pr-sky);border:1px solid var(--pr-sky-line);color:var(--pr-blue-dark);display:inline-flex;align-items:center;justify-content:center;flex:none;">
                 <svg width="21" height="21" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.00 2 L7.54 2 C4.49 2 4 2.59 4 6.16 L4 13.55 C4 17.36 4.60 18 8.52 18 L11.54 18 C15.39 18 16 17.36 16 13.55 L16 7.59 A1.5 1.5 0 0 0 15.59 6.51 L12.18 2.48 A1.5 1.5 0 0 0 11.00 2 Z"/><path d="M12 2.55 L12 4.77 A2 2 0 0 0 13.92 7 L15.53 7"/><path d="M7 14.89 L7 12.5 M10 14.89 L10 9.87 M13 14.89 L13 11.30"/></svg>
               </div>
@@ -2881,7 +2961,7 @@ CATATAN UNTUK ADMIN LARAVEL:
               '<div class="pr-tube-tick" style="left:' + toPct(p.mn) + '%;background:var(--pr-navy);opacity:0.55;"></div>' +
               '<div class="pr-tube-tick" style="left:' + toPct(p.a26) + '%;background:var(--pr-blue-dark);"></div>' +
               '<div class="pr-tube-tick" style="left:' + toPct(p.mx) + '%;background:var(--pr-navy-soft);opacity:0.65;"></div>' +
-              '<div class="pr-tube-bubble" style="left:' + Math.max(9, Math.min(91, fillPct)) + '%;">' + fmt(activeVal) + '</div>' +
+              '<div class="pr-tube-bubble" style="left:' + Math.max(14, Math.min(86, fillPct)) + '%;">' + fmt(activeVal) + '</div>' +
             '</div>' +
             '<div class="pr-slider-row">' +
               '<span class="pr-slider-bound">' + tubeMin + '</span>' +
@@ -2988,7 +3068,7 @@ CATATAN UNTUK ADMIN LARAVEL:
               '<div class="pr-tube-gloss"></div>' +
               '<div class="pr-tube-tick" style="left:' + toSnbpPct(th.tComp) + '%;background:var(--pr-blue-dark);"></div>' +
               '<div class="pr-tube-tick" style="left:' + toSnbpPct(th.tStrong) + '%;background:var(--pr-green);"></div>' +
-              '<div class="pr-tube-bubble" style="left:' + Math.max(9, Math.min(91, sFillPct)) + '%;">' + fmt(activeIdx) + '</div>' +
+              '<div class="pr-tube-bubble" style="left:' + Math.max(14, Math.min(86, sFillPct)) + '%;">' + fmt(activeIdx) + '</div>' +
             '</div>' +
             '<div class="pr-slider-row">' +
               '<span class="pr-slider-bound">' + sMin + '</span>' +
