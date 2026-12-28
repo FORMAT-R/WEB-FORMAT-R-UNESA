@@ -138,14 +138,14 @@
                     </button>
                 </div>
                 <div class="space-y-4" id="committees-container">
-                    <template x-for="(c, idx) in committees" :key="c.id || idx">
+                    <template x-for="(c, idx) in committees" :key="c.key">
                         <div class="committee-item grid grid-cols-1 md:grid-cols-12 gap-4 items-end bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700 relative pl-10" :data-id="idx">
                             <!-- Drag Handle -->
                             <div class="absolute left-3 top-1/2 -translate-y-1/2 cursor-move text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 handle">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path></svg>
                             </div>
                             
-                            <input type="hidden" :name="`committees[${idx}][id]`" :value="c.id">
+                            <input type="hidden" :name="`committees[${idx}][id]`" :value="c.id || ''">
                             <!-- Hidden Sort Order & Existing Photo -->
                             <input type="hidden" :name="`committees[${idx}][sort_order]`" :value="idx">
                             <input type="hidden" :name="`committees[${idx}][existing_photo]`" :value="c.existing_photo || ''">
@@ -204,16 +204,24 @@
                             <div class="md:col-span-3">
                                 <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Nama Panitia <span class="text-red-500">*</span></label>
                                 <input type="text" :name="`committees[${idx}][name]`" x-model="c.name"
-                                    class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-sm"
+                                    @input="clearCommitteeError(c, 'name')"
+                                    :required="Boolean(c.name || c.role || c.preview_photo)"
+                                    :class="c.errors?.name ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'"
+                                    class="w-full px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 text-sm"
                                     placeholder="Nama Lengkap">
+                                <p x-show="c.errors?.name" x-text="c.errors?.name" class="text-xs text-red-500 mt-1"></p>
                             </div>
 
                             <!-- Jabatan / Role -->
                             <div class="md:col-span-2">
                                 <label class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Jabatan <span class="text-red-500">*</span></label>
                                 <input type="text" :name="`committees[${idx}][role]`" x-model="c.role"
+                                    @input="clearCommitteeError(c, 'role')"
+                                    :required="Boolean(c.name || c.role || c.preview_photo)"
+                                    :class="c.errors?.role ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'"
                                     placeholder="Cth: Ketua Pelaksana"
-                                    class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-sm">
+                                    class="w-full px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 text-sm">
+                                <p x-show="c.errors?.role" x-text="c.errors?.role" class="text-xs text-red-500 mt-1"></p>
                             </div>
 
                             <!-- Foto Panitia -->
@@ -236,6 +244,7 @@
                                         @change="onPhotoChange($event, c)"
                                         class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700">
                                 </div>
+                                <p x-show="c.errors?.photo" x-text="c.errors?.photo" class="text-xs text-red-500 mt-1"></p>
                             </div>
 
                             <!-- Action Buttons -->
@@ -352,8 +361,18 @@
 </div>
 
 @push('scripts')
+@php
+    $committeeErrorMap = [];
+    foreach ($errors->getBag('default')->getMessages() as $key => $messages) {
+        if (preg_match('/^committees\.(\d+)\.(name|role|photo)$/', $key, $matches)) {
+            $committeeErrorMap[(int) $matches[1]][$matches[2]] = $messages[0] ?? '';
+        }
+    }
+@endphp
 <script>
     function eventFormEdit() {
+        const committeeErrors = {!! json_encode((object) $committeeErrorMap) !!};
+
         const membersData = {!! json_encode($members->map(function($m) {
             return [
                 'id' => $m->id,
@@ -382,19 +401,22 @@
                 const matchedMember = c.member_id ? membersData.find(m => m.id == c.member_id) : membersData.find(m => m.name && m.name.toLowerCase().trim() === (c.name || '').toLowerCase().trim());
                 return {
                     ...c,
-                    id: c.id || Date.now() + i,
+                    id: c.id || '',
+                    key: c.id ? 'existing-' + c.id : 'new-' + (Date.now() + i),
                     existing_photo: existingPhoto,
                     preview_photo: previewPhoto,
                     member_id: c.member_id || (matchedMember ? matchedMember.id : ''),
                     searchQuery: matchedMember ? matchedMember.name : (c.name || ''),
-                    openSearch: false
+                    openSearch: false,
+                    errors: committeeErrors[i] || {}
                 };
             }),
             speakers: {!! json_encode(old('speakers', $event->speakers->count() ? $event->speakers()->orderBy('sort_order')->get()->toArray() : [['name' => '', 'role' => '', 'topic' => '', 'photo' => null, 'sort_order' => 0]])) !!}.map((s, i) => ({...s, id: s.id || Date.now() + i + 1000})),
             documentations: {!! json_encode(old('documentations', $event->documentations->count() ? $event->documentations->toArray() : [])) !!},
             addCommittee() { 
                 this.committees.push({
-                    id: Date.now(), 
+                    id: '',
+                    key: 'new-' + Date.now() + '-' + Math.random().toString(36).slice(2),
                     name: '', 
                     role: '', 
                     photo: null, 
@@ -403,8 +425,14 @@
                     member_id: '', 
                     searchQuery: '',
                     openSearch: false,
-                    sort_order: this.committees.length
+                    sort_order: this.committees.length,
+                    errors: {}
                 }); 
+            },
+            clearCommitteeError(committee, field) {
+                if (committee.errors && committee.errors[field]) {
+                    committee.errors[field] = '';
+                }
             },
             removeCommittee(idx) { 
                 window.confirmDelete('Apakah Anda yakin ingin menghapus panitia ini?', () => {
@@ -445,6 +473,7 @@
                 const file = event.target.files[0];
                 if (file) {
                     committee.preview_photo = URL.createObjectURL(file);
+                    this.clearCommitteeError(committee, 'photo');
                 }
             },
             addSpeaker() { this.speakers.push({id: Date.now() + 1000, name: '', role: '', topic: '', photo: null, sort_order: this.speakers.length}); },

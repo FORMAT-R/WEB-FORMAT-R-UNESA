@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use App\Models\EventCommittee;
 use App\Models\EventDocumentation;
 use App\Models\EventSpeaker;
 use App\Models\Member;
@@ -40,7 +40,9 @@ class EventController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        [$committeeRules, $committeeMessages] = $this->committeeValidationRules($request);
+
+        $validated = $request->validate(array_merge([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'output' => 'nullable|string',
@@ -54,7 +56,7 @@ class EventController extends Controller
             'lpj_file' => 'nullable|file|mimes:pdf|max:5120',
             'proposal_file' => 'nullable|file|mimes:pdf|max:5120',
             'participant_count' => 'nullable|integer|min:0',
-        ]);
+        ], $committeeRules), $committeeMessages);
 
         $validated['slug'] = Str::slug($validated['title']);
 
@@ -70,9 +72,10 @@ class EventController extends Controller
             $validated['lpj_file'] = $request->file('lpj_file')->store('events/documents', 'public');
         }
 
-        $event = Event::create($validated);
-
-        $this->saveRelations($request, $event);
+        DB::transaction(function () use ($request, $validated) {
+            $event = Event::create($validated);
+            $this->saveRelations($request, $event);
+        });
 
         return redirect()->route('admin.events.index')->with('success', 'Agenda berhasil ditambahkan.');
     }
@@ -104,7 +107,9 @@ class EventController extends Controller
     {
         $event = Event::findOrFail($id);
 
-        $validated = $request->validate([
+        [$committeeRules, $committeeMessages] = $this->committeeValidationRules($request);
+
+        $validated = $request->validate(array_merge([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'output' => 'nullable|string',
@@ -118,7 +123,7 @@ class EventController extends Controller
             'lpj_file' => 'nullable|file|mimes:pdf|max:5120',
             'proposal_file' => 'nullable|file|mimes:pdf|max:5120',
             'participant_count' => 'nullable|integer|min:0',
-        ]);
+        ], $committeeRules), $committeeMessages);
 
         $validated['slug'] = Str::slug($validated['title']);
 
@@ -143,11 +148,60 @@ class EventController extends Controller
             $validated['lpj_file'] = $request->file('lpj_file')->store('events/documents', 'public');
         }
 
-        $event->update($validated);
-
-        $this->saveRelations($request, $event);
+        DB::transaction(function () use ($request, $event, $validated) {
+            $event->update($validated);
+            $this->saveRelations($request, $event);
+        });
 
         return redirect()->route('admin.events.index')->with('success', 'Agenda berhasil diperbarui.');
+    }
+
+    /**
+     * Validasi baris panitia yang dikirim dari form create/edit event.
+     *
+     * Baris yang benar-benar kosong (mis. baris default form) diabaikan.
+     * Begitu salah satu kolom/berkas terisi, nama dan jabatan wajib diisi.
+     */
+    private function committeeValidationRules(Request $request): array
+    {
+        $rules = [];
+        $messages = [];
+
+        $committees = $request->input('committees');
+        $committees = is_array($committees) ? $committees : [];
+
+        $committeeFiles = $request->file('committees');
+        $fileIndices = is_array($committeeFiles) ? array_keys($committeeFiles) : [];
+
+        $indices = array_unique(array_merge(array_keys($committees), $fileIndices));
+
+        foreach ($indices as $idx) {
+            $committee = is_array($committees[$idx] ?? null) ? $committees[$idx] : [];
+            $name = trim((string) ($committee['name'] ?? ''));
+            $role = trim((string) ($committee['role'] ?? ''));
+            $hasPhoto = $request->file("committees.{$idx}.photo") !== null;
+
+            if ($name === '' && $role === '' && !$hasPhoto) {
+                continue;
+            }
+
+            $row = (int) $idx + 1;
+
+            $rules["committees.{$idx}.name"] = ['required', 'string', 'max:255'];
+            $rules["committees.{$idx}.role"] = ['required', 'string', 'max:255'];
+            $rules["committees.{$idx}.sort_order"] = ['nullable', 'integer', 'min:0'];
+            $rules["committees.{$idx}.photo"] = ['nullable', 'image', 'max:10240'];
+
+            $messages["committees.{$idx}.name.required"] = "Nama panitia baris ke-{$row} wajib diisi.";
+            $messages["committees.{$idx}.name.max"] = "Nama panitia baris ke-{$row} maksimal 255 karakter.";
+            $messages["committees.{$idx}.role.required"] = "Jabatan panitia baris ke-{$row} wajib diisi.";
+            $messages["committees.{$idx}.role.max"] = "Jabatan panitia baris ke-{$row} maksimal 255 karakter.";
+            $messages["committees.{$idx}.photo.image"] = "Foto panitia baris ke-{$row} harus berupa gambar.";
+            $messages["committees.{$idx}.photo.max"] = "Ukuran foto panitia baris ke-{$row} maksimal 10 MB.";
+            $messages["committees.{$idx}.photo.uploaded"] = "Foto panitia baris ke-{$row} gagal diunggah.";
+        }
+
+        return [$rules, $messages];
     }
 
     private function saveRelations(Request $request, Event $event)
@@ -158,30 +212,35 @@ class EventController extends Controller
             $updatedCommitteeIds = [];
 
             foreach ($request->committees as $idx => $c) {
-                if (empty($c['name']) || empty($c['role'])) continue;
+                $name = trim((string) ($c['name'] ?? ''));
+                $role = trim((string) ($c['role'] ?? ''));
+                $hasNewPhoto = $request->hasFile("committees.{$idx}.photo");
+
+                // Baris kosong tidak disimpan; baris terisi sebagian sudah ditolak validasi.
+                if ($name === '' && $role === '' && !$hasNewPhoto) {
+                    continue;
+                }
 
                 $data = [
-                    'name' => $c['name'],
-                    'role' => $c['role'],
+                    'name' => $name,
+                    'role' => $role,
                     'sort_order' => $c['sort_order'] ?? $idx,
                 ];
 
-                if (isset($c['photo']) && $request->hasFile("committees.{$idx}.photo")) {
-                    $data['photo'] = $this->uploadImageWebp($c['photo'], 'events/committees');
+                if ($hasNewPhoto) {
+                    $data['photo'] = $this->uploadImageWebp($request->file("committees.{$idx}.photo"), 'events/committees');
                 } elseif (!empty($c['existing_photo'])) {
                     $data['photo'] = $c['existing_photo'];
                 }
 
-                if (isset($c['id']) && $c['id'] && !str_starts_with($c['id'], '17')) { // exclude mock IDs created by Date.now() from JS
-                    $committee = EventCommittee::find($c['id']);
-                    if ($committee) {
-                        // If replacing photo or keeping photo, don't delete if it is reused from member
-                        $committee->update($data);
-                        $updatedCommitteeIds[] = $committee->id;
-                    } else {
-                        $newCommittee = $event->committees()->create($data);
-                        $updatedCommitteeIds[] = $newCommittee->id;
-                    }
+                // Hanya cocokkan ID dengan panitia milik event ini.
+                $committee = !empty($c['id'])
+                    ? $event->committees()->whereKey($c['id'])->first()
+                    : null;
+
+                if ($committee) {
+                    $committee->update($data);
+                    $updatedCommitteeIds[] = $committee->id;
                 } else {
                     $newCommittee = $event->committees()->create($data);
                     $updatedCommitteeIds[] = $newCommittee->id;
@@ -191,7 +250,7 @@ class EventController extends Controller
             // Delete removed committees
             $toDelete = array_diff($existingCommitteeIds, $updatedCommitteeIds);
             foreach ($toDelete as $id) {
-                $c = EventCommittee::find($id);
+                $c = $event->committees()->find($id);
                 if ($c) {
                     if ($c->photo && !Member::where('photo', $c->photo)->orWhere('photo_sorotan', $c->photo)->orWhere('photo_nobg', $c->photo)->exists()) {
                         Storage::disk('public')->delete($c->photo);
